@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methodology - TL 360</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+            background: white;
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+        
+        /* Premium Mobile Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 22px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            letter-spacing: -0.4px;
+            text-decoration: none;
+        }
+        
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .menu-icon span {
+            width: 100%;
+            height: 2px;
+            background: #1d1d1f;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: 57px;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        
+        .nav-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .nav-menu-inner {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .nav-link {
+            font-size: 17px;
+            color: #1d1d1f;
+            text-decoration: none;
+            font-weight: 400;
+            padding: 16px 0;
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            transition: opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+        }
+        
+        .nav-link:last-child {
+            border-bottom: none;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 70px 22px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(245,245,247,0) 0%, rgba(245,245,247,0.4) 100%);
+        }
+        
+        .hero-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #1d1d1f;
+            line-height: 1.1;
+            letter-spacing: -0.8px;
+            margin-bottom: 18px;
+        }
+        
+        .hero-subtitle {
+            font-size: 19px;
+            font-weight: 400;
+            color: #6e6e73;
+            line-height: 1.42105;
+            letter-spacing: -0.2px;
+        }
+        
+        /* Section */
+        .section {
+            padding: 70px 22px;
+            background: white;
+        }
+        
+        .section.gray {
+            background: #f5f5f7;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-tag {
+            font-size: 13px;
+            color: #6e6e73;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -0.6px;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        
+        .section-subtitle {
+            font-size: 17px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.2px;
+        }
+        
+        /* Principle Cards */
+        .principles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .principle-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+        }
+        
+        .principle-icon {
+            width: 64px;
+            height: 64px;
+            background: #f5f5f7;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        
+        .principle-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #1d1d1f;
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .principle-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 14px;
+            letter-spacing: -0.4px;
+        }
+        
+        .principle-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding-bottom: 50px;
+            border-left: 2px solid rgba(0,0,0,0.06);
+        }
+        
+        .timeline-item:last-child {
+            border-left: none;
+            padding-bottom: 0;
+        }
+        
+        .timeline-number {
+            position: absolute;
+            left: -22px;
+            width: 42px;
+            height: 42px;
+            background: #1d1d1f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 28px 20px 32px;
+            border-radius: 18px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            margin-left: 20px;
+        }
+        
+        .timeline-phase {
+            font-size: 13px;
+            color: #469f35;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .timeline-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 14px;
+            line-height: 1.23077;
+            letter-spacing: -0.4px;
+        }
+        
+        .timeline-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+            margin-bottom: 18px;
+        }
+        
+        .timeline-features {
+            list-style: none;
+        }
+        
+        .timeline-feature {
+            padding: 10px 0 10px 24px;
+            font-size: 14px;
+            color: #1d1d1f;
+            position: relative;
+            letter-spacing: -0.05px;
+            line-height: 1.42857;
+        }
+        
+        .timeline-feature::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #469f35;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        /* Delivery Methods */
+        .methods-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .method-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+        }
+        
+        .method-icon {
+            width: 64px;
+            height: 64px;
+            background: #f5f5f7;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        
+        .method-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+        
+        .method-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+        }
+        
+        /* Stats Banner */
+        .stats-banner {
+            background: #f5f5f7;
+            padding: 60px 22px;
+        }
+        
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .stat-label {
+            font-size: 15px;
+            color: #6e6e73;
+            letter-spacing: -0.1px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #469f35 0%, #2d6b22 100%);
+            color: white;
+            text-align: center;
+            padding: 70px 22px;
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.11111;
+            letter-spacing: -0.6px;
+            margin-bottom: 18px;
+        }
+        
+        .cta-subtitle {
+            font-size: 17px;
+            opacity: 0.92;
+            line-height: 1.47059;
+            letter-spacing: -0.2px;
+            margin-bottom: 36px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1d1d1f;
+            padding: 16px 36px;
+            border-radius: 24px;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .cta-button:active {
+            transform: scale(0.96);
+        }
+        
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 50px 22px;
+            text-align: center;
+            border-top: 0.5px solid rgba(0,0,0,0.06);
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        
+        .footer-link {
+            font-size: 14px;
+            color: #6e6e73;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .footer-link:active {
+            opacity: 0.6;
+        }
+        
+        .footer-copyright {
+            font-size: 12px;
+            color: #86868b;
+            letter-spacing: -0.05px;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html" class="nav-brand">TL 360</a>
+        <div class="menu-icon" id="menuIcon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav-menu" id="navMenu">
+        <div class="nav-menu-inner">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="solutions.html" class="nav-link">Solutions</a>
+            <a href="methodology.html" class="nav-link active">Methodology</a>
+            <a href="insights.html" class="nav-link">Insights</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="hero-title">A proven methodology for lasting impact.</h1>
+        <p class="hero-subtitle">Financial wellness is not a one-time workshop. It's a carefully orchestrated journey that transforms behavior and builds lasting habits.</p>
+    </section>
+
+    <!-- Core Principles -->
+    <section class="section gray">
+        <div class="section-header">
+            <div class="section-tag">Our Philosophy</div>
+            <h2 class="section-title">Principles that guide everything we do.</h2>
+        </div>
+
+        <div class="principles-grid">
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h3 class="principle-title">Life-Stage Relevance</h3>
+                <p class="principle-description">Content that matters to employees based on where they are in life, not generic information.</p>
+            </div>
+
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <h3 class="principle-title">Actionable Intelligence</h3>
+                <p class="principle-description">Every module ends with specific actions employees can take immediately, not just theory.</p>
+            </div>
+
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                    </svg>
+                </div>
+                <h3 class="principle-title">Expert Validation</h3>
+                <p class="principle-description">All content reviewed by Chartered Accountants and legal experts for Indian context accuracy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-tag">The Process</div>
+            <h2 class="section-title">Your journey to organizational financial wellness.</h2>
+            <p class="section-subtitle">A structured 12-month engagement that delivers measurable results.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-number">1</div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Weeks 1-2</div>
+                    <h3 class="timeline-title">Discovery & Assessment</h3>
+                    <p class="timeline-description">We begin by understanding your organization's unique context and challenges.</p>
+                    <ul class="timeline-features">
+                        <li class="timeline-feature">Employee demographic analysis</li>
+                        <li class="timeline-feature">Current financial wellness baseline survey</li>
+                        <li class="timeline-feature">Compensation structure review</li>
+                        <li class="timeline-feature">Leadership alignment workshop</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">2</div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Weeks 3-4</div>
+                    <h3 class="timeline-title">Program Design</h3>
+                    <p class="timeline-description">Customizing the curriculum to match your organization's specific needs.</p>
+                    <ul class="timeline-features">
+                        <li class="timeline-feature">Life-stage segmentation of employees</li>
+                        <li class="timeline-feature">Industry-specific module selection</li>
+                        <li class="timeline-feature">Delivery schedule planning</li>
+                        <li class="timeline-feature">Success metrics definition</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">3</div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Months 2-11</div>
+                    <h3 class="timeline-title">Program Delivery</h3>
+                    <p class="timeline-description">Multi-modal engagement ensuring maximum participation and impact.</p>
+                    <ul class="timeline-features">
+                        <li class="timeline-feature">Monthly workshops by life stage</li>
+                        <li class="timeline-feature">Digital learning modules</li>
+                        <li class="timeline-feature">One-on-one consultations for complex cases</li>
+                        <li class="timeline-feature">Quarterly leader briefings</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">4</div>
+                <div class="timeline-content">
+                    <div class="timeline-phase">Month 12</div>
+                    <h3 class="timeline-title">Impact Measurement</h3>
+                    <p class="timeline-description">Comprehensive assessment of program outcomes and ROI.</p>
+                    <ul class="timeline-features">
+                        <li class="timeline-feature">Financial wellness improvement survey</li>
+                        <li class="timeline-feature">Behavior change analysis</li>
+                        <li class="timeline-feature">ROI calculation and reporting</li>
+                        <li class="timeline-feature">Recommendations for Year 2</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Methods -->
+    <section class="section gray">
+        <div class="section-header">
+            <div class="section-tag">Multi-Modal Delivery</div>
+            <h2 class="section-title">Meeting employees where they are.</h2>
+            <p class="section-subtitle">Different learning styles require different approaches. We use them all.</p>
+        </div>
+
+        <div class="methods-grid">
+            <div class="method-card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="40" height="40">
+                        <path stroke="#1d1d1f" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+                <div class="method-name">Live Workshops</div>
+                <p class="method-description">Interactive sessions for deep learning and Q&A</p>
+            </div>
+
+            <div class="method-card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="40" height="40">
+                        <rect x="2" y="3" width="20" height="14" rx="2" stroke="#1d1d1f" stroke-width="1.5"/>
+                        <path d="M8 21h8M12 17v4" stroke="#1d1d1f" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <div class="method-name">Digital Modules</div>
+                <p class="method-description">Self-paced learning on our platform</p>
+            </div>
+
+            <div class="method-card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="40" height="40">
+                        <rect x="5" y="2" width="14" height="20" rx="2" stroke="#1d1d1f" stroke-width="1.5"/>
+                        <circle cx="12" cy="18" r="1" fill="#1d1d1f"/>
+                        <path d="M9 6h6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="method-name">Mobile App</div>
+                <p class="method-description">Bite-sized content and calculators on-the-go</p>
+            </div>
+
+            <div class="method-card">
+                <div class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="40" height="40">
+                        <path stroke="#1d1d1f" stroke-width="1.5" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+                        <path stroke="#1d1d1f" stroke-width="1.5" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                </div>
+                <div class="method-name">1-on-1 Consultations</div>
+                <p class="method-description">Personalized guidance for complex situations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Month Journey</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">40+</div>
+                <div class="stat-label">Hours of Content</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">87%</div>
+                <div class="stat-label">Completion Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">Satisfaction Score</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Continuous Improvement -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-tag">Always Evolving</div>
+            <h2 class="section-title">Your program grows with your organization.</h2>
+            <p class="section-subtitle">Financial regulations change. Tax laws evolve. Market conditions shift. Your program stays current.</p>
+        </div>
+
+        <div class="principles-grid">
+            <div class="principle-card">
+                <h3 class="principle-title">Quarterly Updates</h3>
+                <p class="principle-description">New content reflecting latest tax changes, market conditions, and regulatory updates.</p>
+            </div>
+
+            <div class="principle-card">
+                <h3 class="principle-title">Annual Refresh</h3>
+                <p class="principle-description">Complete program review based on employee feedback and organizational changes.</p>
+            </div>
+
+            <div class="principle-card">
+                <h3 class="principle-title">Ongoing Support</h3>
+                <p class="principle-description">Year-round access to our expert team for employee queries and HR support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2 class="cta-title">Experience our methodology firsthand.</h2>
+        <p class="cta-subtitle">See how we can transform financial wellness in your organization.</p>
+        <a href="#" class="cta-button">Schedule a Demo</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#" class="footer-link">About TL 360</a>
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Terms</a>
+            <a href="#" class="footer-link">Contact</a>
+        </div>
+        <div class="footer-copyright">© 2025 TL 360. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Premium mobile menu interaction
+        const menuIcon = document.getElementById('menuIcon');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        menuIcon.addEventListener('click', () => {
+            menuIcon.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuIcon.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!menuIcon.contains(e.target) && !navMenu.contains(e.target)) {
+                menuIcon.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

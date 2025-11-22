@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions - TL 360</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+            background: white;
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+        
+        /* Premium Mobile Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 22px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            letter-spacing: -0.4px;
+            text-decoration: none;
+        }
+        
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .menu-icon span {
+            width: 100%;
+            height: 2px;
+            background: #1d1d1f;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: 57px;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        
+        .nav-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .nav-menu-inner {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .nav-link {
+            font-size: 17px;
+            color: #1d1d1f;
+            text-decoration: none;
+            font-weight: 400;
+            padding: 16px 0;
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            transition: opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+        }
+        
+        .nav-link:last-child {
+            border-bottom: none;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 70px 22px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(245,245,247,0) 0%, rgba(245,245,247,0.4) 100%);
+        }
+        
+        .hero-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #1d1d1f;
+            line-height: 1.1;
+            letter-spacing: -0.8px;
+            margin-bottom: 18px;
+        }
+        
+        .hero-subtitle {
+            font-size: 19px;
+            font-weight: 400;
+            color: #6e6e73;
+            line-height: 1.42105;
+            letter-spacing: -0.2px;
+        }
+        
+        /* Section */
+        .section {
+            padding: 70px 22px;
+            background: white;
+        }
+        
+        .section.gray {
+            background: #f5f5f7;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-tag {
+            font-size: 13px;
+            color: #6e6e73;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -0.6px;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        
+        .section-subtitle {
+            font-size: 17px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.2px;
+        }
+        
+        /* Industry Cards */
+        .industry-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .industry-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+        }
+        
+        .industry-icon {
+            width: 64px;
+            height: 64px;
+            background: #f5f5f7;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .industry-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #1d1d1f;
+            stroke-width: 1.5;
+        }
+        
+        .industry-name {
+            font-size: 30px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+        
+        .industry-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+            margin-bottom: 24px;
+        }
+        
+        .industry-features {
+            list-style: none;
+            padding-top: 20px;
+            border-top: 0.5px solid rgba(0,0,0,0.06);
+        }
+        
+        .industry-feature {
+            padding: 12px 0 12px 24px;
+            font-size: 14px;
+            color: #1d1d1f;
+            position: relative;
+            letter-spacing: -0.05px;
+            line-height: 1.42857;
+        }
+        
+        .industry-feature::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #469f35;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        /* Size Cards */
+        .size-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .size-card {
+            background: white;
+            border-radius: 18px;
+            padding: 36px 24px;
+            text-align: center;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+        }
+        
+        .size-number {
+            font-size: 44px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .size-label {
+            font-size: 13px;
+            color: #469f35;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        
+        .size-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+        }
+        
+        /* Challenge Cards */
+        .challenge-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .challenge-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+        }
+        
+        .challenge-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 14px;
+            line-height: 1.25;
+            letter-spacing: -0.4px;
+        }
+        
+        .challenge-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #469f35 0%, #2d6b22 100%);
+            color: white;
+            text-align: center;
+            padding: 70px 22px;
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.11111;
+            letter-spacing: -0.6px;
+            margin-bottom: 18px;
+        }
+        
+        .cta-subtitle {
+            font-size: 17px;
+            opacity: 0.92;
+            line-height: 1.47059;
+            letter-spacing: -0.2px;
+            margin-bottom: 36px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1d1d1f;
+            padding: 16px 36px;
+            border-radius: 24px;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .cta-button:active {
+            transform: scale(0.96);
+        }
+        
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 50px 22px;
+            text-align: center;
+            border-top: 0.5px solid rgba(0,0,0,0.06);
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        
+        .footer-link {
+            font-size: 14px;
+            color: #6e6e73;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .footer-link:active {
+            opacity: 0.6;
+        }
+        
+        .footer-copyright {
+            font-size: 12px;
+            color: #86868b;
+            letter-spacing: -0.05px;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html" class="nav-brand">TL 360</a>
+        <div class="menu-icon" id="menuIcon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav-menu" id="navMenu">
+        <div class="nav-menu-inner">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="solutions.html" class="nav-link active">Solutions</a>
+            <a href="methodology.html" class="nav-link">Methodology</a>
+            <a href="insights.html" class="nav-link">Insights</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="hero-title">Tailored solutions for every organization.</h1>
+        <p class="hero-subtitle">We understand that each industry and company size has unique financial wellness challenges. Our programs adapt to your specific needs.</p>
+    </section>
+
+    <!-- Industry Solutions -->
+    <section class="section gray">
+        <div class="section-header">
+            <div class="section-tag">Industry Expertise</div>
+            <h2 class="section-title">Deep understanding of your sector's challenges.</h2>
+            <p class="section-subtitle">Years of experience across industries has helped us develop specialized modules that address the real financial challenges your employees face.</p>
+        </div>
+
+        <div class="industry-grid">
+            <!-- Technology -->
+            <div class="industry-card">
+                <div class="industry-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="3" width="20" height="14" rx="2" stroke="#1d1d1f"/>
+                        <path d="M8 21h8M12 17v4" stroke="#1d1d1f"/>
+                    </svg>
+                </div>
+                <h3 class="industry-name">Technology</h3>
+                <p class="industry-description">Your engineers and tech professionals face complex compensation structures unique to the industry.</p>
+                <ul class="industry-features">
+                    <li class="industry-feature">ESOP & RSU taxation and optimization</li>
+                    <li class="industry-feature">Foreign income and FEMA compliance</li>
+                    <li class="industry-feature">Startup equity evaluation</li>
+                    <li class="industry-feature">International relocation planning</li>
+                    <li class="industry-feature">Cryptocurrency taxation</li>
+                </ul>
+            </div>
+
+            <!-- Financial Services -->
+            <div class="industry-card">
+                <div class="industry-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="#1d1d1f"/>
+                    </svg>
+                </div>
+                <h3 class="industry-name">Financial Services</h3>
+                <p class="industry-description">Your financially sophisticated workforce needs advanced strategies beyond basic literacy.</p>
+                <ul class="industry-features">
+                    <li class="industry-feature">Alternative investment strategies</li>
+                    <li class="industry-feature">Complex derivative structures</li>
+                    <li class="industry-feature">International portfolio management</li>
+                    <li class="industry-feature">Private equity and hedge funds</li>
+                    <li class="industry-feature">Wealth preservation strategies</li>
+                </ul>
+            </div>
+
+            <!-- Manufacturing -->
+            <div class="industry-card">
+                <div class="industry-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M3 21h18M5 21V7l8-4v18M13 21V7l8 4v10" stroke="#1d1d1f"/>
+                    </svg>
+                </div>
+                <h3 class="industry-name">Manufacturing</h3>
+                <p class="industry-description">From shop floor to C-suite, we address diverse financial literacy needs across all levels.</p>
+                <ul class="industry-features">
+                    <li class="industry-feature">Blue collar financial planning</li>
+                    <li class="industry-feature">Shift allowance optimization</li>
+                    <li class="industry-feature">Retirement corpus building</li>
+                    <li class="industry-feature">Healthcare and insurance planning</li>
+                    <li class="industry-feature">Children's education funding</li>
+                </ul>
+            </div>
+
+            <!-- Healthcare -->
+            <div class="industry-card">
+                <div class="industry-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="#1d1d1f"/>
+                    </svg>
+                </div>
+                <h3 class="industry-name">Healthcare</h3>
+                <p class="industry-description">Healthcare professionals have unique income patterns and regulatory considerations.</p>
+                <ul class="industry-features">
+                    <li class="industry-feature">Professional indemnity planning</li>
+                    <li class="industry-feature">Private practice taxation</li>
+                    <li class="industry-feature">Medical equipment financing</li>
+                    <li class="industry-feature">Consultant income structuring</li>
+                    <li class="industry-feature">International conference benefits</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Size Solutions -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-tag">Scalable Programs</div>
+            <h2 class="section-title">Right-sized for your organization.</h2>
+            <p class="section-subtitle">Our programs scale elegantly from growing startups to established enterprises.</p>
+        </div>
+
+        <div class="size-cards">
+            <div class="size-card">
+                <div class="size-number">500-2000</div>
+                <div class="size-label">Growth Stage</div>
+                <p class="size-description">Foundational financial wellness with focus on young workforce needs. Digital-first delivery with quarterly workshops.</p>
+            </div>
+            
+            <div class="size-card">
+                <div class="size-number">2000-10000</div>
+                <div class="size-label">Mid-Market</div>
+                <p class="size-description">Comprehensive life-stage programs with dedicated support. Mix of digital, workshops, and one-on-one consultations.</p>
+            </div>
+            
+            <div class="size-card">
+                <div class="size-number">10000+</div>
+                <div class="size-label">Enterprise</div>
+                <p class="size-description">Fully customized programs with executive tracks. White-glove service with quarterly business reviews.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge-Based Solutions -->
+    <section class="section gray">
+        <div class="section-header">
+            <div class="section-tag">Common Challenges</div>
+            <h2 class="section-title">Solutions for your specific pain points.</h2>
+        </div>
+
+        <div class="challenge-grid">
+            <div class="challenge-card">
+                <h3 class="challenge-title">High Attrition in Young Employees</h3>
+                <p class="challenge-description">Build financial confidence and long-term thinking in your early-career workforce to improve retention.</p>
+            </div>
+            
+            <div class="challenge-card">
+                <h3 class="challenge-title">Complex Compensation Structures</h3>
+                <p class="challenge-description">Help employees understand and optimize ESOPs, RSUs, bonuses, and variable pay components.</p>
+            </div>
+            
+            <div class="challenge-card">
+                <h3 class="challenge-title">Financial Stress Impacting Productivity</h3>
+                <p class="challenge-description">Address money worries that affect focus and performance with practical, actionable guidance.</p>
+            </div>
+            
+            <div class="challenge-card">
+                <h3 class="challenge-title">Retirement Readiness Gap</h3>
+                <p class="challenge-description">Ensure your senior employees are financially prepared for retirement with comprehensive planning.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2 class="cta-title">Let's discuss your specific needs.</h2>
+        <p class="cta-subtitle">Every organization is unique. We'll design a program that fits perfectly.</p>
+        <a href="#" class="cta-button">Schedule a Consultation</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#" class="footer-link">About TL 360</a>
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Terms</a>
+            <a href="#" class="footer-link">Contact</a>
+        </div>
+        <div class="footer-copyright">© 2025 TL 360. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Premium mobile menu interaction
+        const menuIcon = document.getElementById('menuIcon');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        menuIcon.addEventListener('click', () => {
+            menuIcon.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuIcon.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!menuIcon.contains(e.target) && !navMenu.contains(e.target)) {
+                menuIcon.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

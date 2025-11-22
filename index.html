@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TL 360 - Financial Wellness for Every Life Stage</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+            background: white;
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+        
+        /* Premium Mobile Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 22px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            letter-spacing: -0.4px;
+            text-decoration: none;
+        }
+        
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .menu-icon span {
+            width: 100%;
+            height: 2px;
+            background: #1d1d1f;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+        
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: 57px;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        
+        .nav-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .nav-menu-inner {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .nav-link {
+            font-size: 17px;
+            color: #1d1d1f;
+            text-decoration: none;
+            font-weight: 400;
+            padding: 16px 0;
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            transition: opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .nav-link:last-child {
+            border-bottom: none;
+        }
+        
+        .nav-cta {
+            background: #1d1d1f;
+            color: white;
+            padding: 14px 0;
+            border-radius: 24px;
+            font-size: 17px;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 12px;
+            border: none;
+        }
+        
+        /* Hero Section - Premium Mobile */
+        .hero {
+            padding: 70px 22px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(245,245,247,0) 0%, rgba(245,245,247,0.4) 100%);
+        }
+        
+        .hero-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: #1d1d1f;
+            line-height: 1.1;
+            letter-spacing: -0.8px;
+            margin-bottom: 18px;
+        }
+        
+        .hero-subtitle {
+            font-size: 19px;
+            font-weight: 400;
+            color: #6e6e73;
+            line-height: 1.42105;
+            letter-spacing: -0.2px;
+            margin-bottom: 50px;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .stat {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .stat:active {
+            transform: scale(0.98);
+        }
+        
+        .stat-number {
+            font-size: 44px;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+        
+        .stat-label {
+            font-size: 15px;
+            color: #6e6e73;
+            letter-spacing: -0.1px;
+        }
+        
+        /* Section */
+        .section {
+            padding: 70px 22px;
+            background: white;
+        }
+        
+        .section.gray {
+            background: #f5f5f7;
+        }
+        
+        .section-header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-tag {
+            font-size: 13px;
+            color: #6e6e73;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -0.6px;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        
+        .section-subtitle {
+            font-size: 17px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.2px;
+        }
+        
+        /* Premium Stage Cards - Mobile Optimized */
+        .stages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .stage-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+        }
+        
+        .stage-left {
+            padding: 32px 24px 28px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        
+        .stage-icon {
+            width: 64px;
+            height: 64px;
+            background: #f5f5f7;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        
+        .stage-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #1d1d1f;
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .stage-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .stage-age {
+            font-size: 15px;
+            color: #469f35;
+            font-weight: 600;
+            margin-bottom: 14px;
+            letter-spacing: -0.1px;
+        }
+        
+        .stage-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+        }
+        
+        .stage-right {
+            padding: 28px 24px 32px;
+        }
+        
+        .stage-modules-title {
+            font-size: 13px;
+            color: #6e6e73;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        
+        .module-list {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+        
+        .module-item {
+            padding: 16px 0;
+            border-bottom: 0.5px solid rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .module-item:last-child {
+            border-bottom: none;
+        }
+        
+        .module-name {
+            font-size: 15px;
+            color: #1d1d1f;
+            font-weight: 500;
+            letter-spacing: -0.1px;
+            flex: 1;
+            line-height: 1.4;
+        }
+        
+        .module-duration {
+            font-size: 13px;
+            color: #6e6e73;
+            font-weight: 400;
+            flex-shrink: 0;
+            letter-spacing: -0.05px;
+        }
+        
+        .advanced-modules {
+            padding-top: 24px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+        
+        .advanced-tag {
+            display: inline-block;
+            font-size: 11px;
+            color: #469f35;
+            background: rgba(70, 159, 53, 0.1);
+            padding: 6px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        
+        .advanced-list {
+            list-style: none;
+        }
+        
+        .advanced-list li {
+            font-size: 14px;
+            color: #6e6e73;
+            padding: 10px 0 10px 20px;
+            position: relative;
+            letter-spacing: -0.1px;
+            line-height: 1.42857;
+        }
+        
+        .advanced-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #469f35;
+            font-weight: 600;
+        }
+        
+        /* Value Cards */
+        .value-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .value-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .value-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+        
+        .value-title {
+            font-size: 17px;
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.2px;
+        }
+        
+        .value-description {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.47059;
+            letter-spacing: -0.1px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #469f35 0%, #2d6b22 100%);
+            color: white;
+            text-align: center;
+            padding: 70px 22px;
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.11111;
+            letter-spacing: -0.6px;
+            margin-bottom: 18px;
+        }
+        
+        .cta-subtitle {
+            font-size: 17px;
+            opacity: 0.92;
+            line-height: 1.47059;
+            letter-spacing: -0.2px;
+            margin-bottom: 36px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1d1d1f;
+            padding: 16px 36px;
+            border-radius: 24px;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .cta-button:active {
+            transform: scale(0.96);
+        }
+        
+        /* Footer */
+        .footer {
+            background: #f5f5f7;
+            padding: 50px 22px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        
+        .footer-link {
+            font-size: 14px;
+            color: #6e6e73;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .footer-link:active {
+            opacity: 0.6;
+        }
+        
+        .footer-copyright {
+            font-size: 12px;
+            color: #86868b;
+            letter-spacing: -0.05px;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html" class="nav-brand">TL 360</a>
+        <div class="menu-icon" id="menuIcon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="nav-menu" id="navMenu">
+        <div class="nav-menu-inner">
+            <a href="solutions.html" class="nav-link">Solutions</a>
+            <a href="methodology.html" class="nav-link">Methodology</a>
+            <a href="insights.html" class="nav-link">Insights</a>
+            <a href="#contact" class="nav-link nav-cta">Request Demo</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="hero-title">Financial clarity for every stage of life.</h1>
+        <p class="hero-subtitle">Your employees aren't one-size-fits-all. Neither is their financial education. We personalize learning based on where each person is in their career and life.</p>
+        
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Life Stages</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Core Modules</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">40+</div>
+                <div class="stat-label">Hours of Content</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life Stages Section -->
+    <section class="section gray">
+        <div class="section-header">
+            <div class="section-tag">Comprehensive Coverage</div>
+            <h2 class="section-title">From first paycheck to retirement planning.</h2>
+            <p class="section-subtitle">Every employee gets a personalized path based on their age, life situation, and financial complexity. No overwhelming catalogs. Just what they need, when they need it.</p>
+        </div>
+
+        <div class="stages-container">
+            
+            <!-- Stage 1: Starting Out -->
+            <div class="stage-card">
+                <div class="stage-left">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3 class="stage-name">Starting Out</h3>
+                    <p class="stage-age">Ages 22-28</p>
+                    <p class="stage-description">Your early-career employees learn to manage their first real salary, understand taxation, and build a financial foundation.</p>
+                </div>
+                <div class="stage-right">
+                    <div class="stage-modules-title">Core Topics</div>
+                    <ul class="module-list">
+                        <li class="module-item">
+                            <span class="module-name">Understanding Your First Salary</span>
+                            <span class="module-duration">45 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Tax Filing Made Simple</span>
+                            <span class="module-duration">60 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Building Your Safety Net</span>
+                            <span class="module-duration">45 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">First Steps in Investing</span>
+                            <span class="module-duration">60 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Credit Score & Banking</span>
+                            <span class="module-duration">30 min</span>
+                        </li>
+                    </ul>
+                    <div class="advanced-modules">
+                        <span class="advanced-tag">Advanced (For Applicable Employees)</span>
+                        <ul class="advanced-list">
+                            <li>Stock Options for Beginners</li>
+                            <li>Working for Foreign Companies</li>
+                            <li>Freelance Income Taxation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2: Building Wealth -->
+            <div class="stage-card">
+                <div class="stage-left">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <h3 class="stage-name">Building Wealth</h3>
+                    <p class="stage-age">Ages 28-35</p>
+                    <p class="stage-description">Marriage, home ownership, and serious investing. Your mid-career employees learn to optimize taxes and build long-term wealth.</p>
+                </div>
+                <div class="stage-right">
+                    <div class="stage-modules-title">Core Topics</div>
+                    <ul class="module-list">
+                        <li class="module-item">
+                            <span class="module-name">Marriage & Financial Planning</span>
+                            <span class="module-duration">50 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Home Purchase Strategy</span>
+                            <span class="module-duration">90 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Investment Portfolio Building</span>
+                            <span class="module-duration">60 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Insurance Upgrades</span>
+                            <span class="module-duration">40 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Tax Optimization Strategies</span>
+                            <span class="module-duration">50 min</span>
+                        </li>
+                    </ul>
+                    <div class="advanced-modules">
+                        <span class="advanced-tag">Advanced (For Applicable Employees)</span>
+                        <ul class="advanced-list">
+                            <li>RSU/ESOP Taxation & Planning</li>
+                            <li>Foreign Assets & FEMA Compliance</li>
+                            <li>Property Investment Beyond Home</li>
+                            <li>Angel Investing & Startup ESOPs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3: Growing Family -->
+            <div class="stage-card">
+                <div class="stage-left">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3 class="stage-name">Growing Family</h3>
+                    <p class="stage-age">Ages 35-45</p>
+                    <p class="stage-description">Children's education, aging parents, and estate planning. Your senior employees balance multiple financial priorities.</p>
+                </div>
+                <div class="stage-right">
+                    <div class="stage-modules-title">Core Topics</div>
+                    <ul class="module-list">
+                        <li class="module-item">
+                            <span class="module-name">Children's Financial Planning</span>
+                            <span class="module-duration">60 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Advanced Wealth Building</span>
+                            <span class="module-duration">70 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Tax-Efficient Salary Structuring</span>
+                            <span class="module-duration">45 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Estate Planning Fundamentals</span>
+                            <span class="module-duration">50 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Parents' Healthcare Planning</span>
+                            <span class="module-duration">40 min</span>
+                        </li>
+                    </ul>
+                    <div class="advanced-modules">
+                        <span class="advanced-tag">Advanced (For Applicable Employees)</span>
+                        <ul class="advanced-list">
+                            <li>International Relocation & Taxes</li>
+                            <li>Complex Stock Compensation</li>
+                            <li>Trust & HUF Planning</li>
+                            <li>Second Home/Vacation Property</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4: Securing Future -->
+            <div class="stage-card">
+                <div class="stage-left">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="stage-name">Securing Future</h3>
+                    <p class="stage-age">Ages 45-55</p>
+                    <p class="stage-description">Retirement planning intensifies. Your leadership team learns succession, wealth transfer, and legacy planning.</p>
+                </div>
+                <div class="stage-right">
+                    <div class="stage-modules-title">Core Topics</div>
+                    <ul class="module-list">
+                        <li class="module-item">
+                            <span class="module-name">Retirement Corpus Planning</span>
+                            <span class="module-duration">60 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Succession Planning Deep Dive</span>
+                            <span class="module-duration">70 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Tax Planning for Retirement</span>
+                            <span class="module-duration">50 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Real Estate & Asset Liquidation</span>
+                            <span class="module-duration">50 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Insurance Review & Adjustment</span>
+                            <span class="module-duration">40 min</span>
+                        </li>
+                    </ul>
+                    <div class="advanced-modules">
+                        <span class="advanced-tag">Advanced (For Applicable Employees)</span>
+                        <ul class="advanced-list">
+                            <li>Global Assets & Repatriation</li>
+                            <li>Business Succession</li>
+                            <li>Charitable Giving Strategies</li>
+                            <li>Complex Estate Planning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 5: Transition Planning -->
+            <div class="stage-card">
+                <div class="stage-left">
+                    <div class="stage-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3 class="stage-name">Transition Planning</h3>
+                    <p class="stage-age">Ages 55+</p>
+                    <p class="stage-description">Retirement execution and legacy finalization. Your retiring employees manage income, healthcare, and estate closure.</p>
+                </div>
+                <div class="stage-right">
+                    <div class="stage-modules-title">Core Topics</div>
+                    <ul class="module-list">
+                        <li class="module-item">
+                            <span class="module-name">Retirement Income Management</span>
+                            <span class="module-duration">60 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Senior Citizen Tax Benefits</span>
+                            <span class="module-duration">45 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Healthcare Cost Management</span>
+                            <span class="module-duration">50 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Estate Finalization</span>
+                            <span class="module-duration">55 min</span>
+                        </li>
+                        <li class="module-item">
+                            <span class="module-name">Managing Inherited Wealth</span>
+                            <span class="module-duration">40 min</span>
+                        </li>
+                    </ul>
+                    <div class="advanced-modules">
+                        <span class="advanced-tag">Advanced (For Applicable Employees)</span>
+                        <ul class="advanced-list">
+                            <li>International Retirement</li>
+                            <li>Family Office Setup</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Special Module Highlight -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-tag">Timely & Relevant</div>
+            <h2 class="section-title">Plus: Income Tax Act 2025 special module.</h2>
+            <p class="section-subtitle">The Income Tax Act is changing for the first time in 64 years. Every employee needs to understand what's different. We've created a dedicated 2-hour module covering all changes and action items for FY 2025-26.</p>
+        </div>
+    </section>
+
+    <!-- Value Prop for HR -->
+    <section class="section gray">
+        <div class="section-header">
+            <div class="section-tag">Why This Matters</div>
+            <h2 class="section-title">Not just education. Engagement.</h2>
+        </div>
+        
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-number">87%</div>
+                <p class="value-title">Completion Rate</p>
+                <p class="value-description">Employees complete their personalized modules because the content is relevant to their actual life.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-number">4.8</div>
+                <p class="value-title">Satisfaction Score</p>
+                <p class="value-description">Professional-grade content led by CA + Legal expertise. Not generic MBA theory.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-number">63%</div>
+                <p class="value-title">Stress Reduction</p>
+                <p class="value-description">Employees report reduced financial anxiety after completing their relevant modules.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2 class="cta-title">Ready to see it in action?</h2>
+        <p class="cta-subtitle">We'll show you exactly how your employees will experience TL 360.</p>
+        <a href="/cdn-cgi/l/email-protection#9afefff7f5daeef6a9acaab4f3f4" class="cta-button">Request Demo</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#" class="footer-link">About TL 360</a>
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Terms</a>
+            <a href="#" class="footer-link">Contact</a>
+        </div>
+        <div class="footer-copyright">© 2025 TL 360. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Premium mobile menu interaction
+        const menuIcon = document.getElementById('menuIcon');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        menuIcon.addEventListener('click', () => {
+            menuIcon.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuIcon.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menuIcon.contains(e.target) && !navMenu.contains(e.target)) {
+                menuIcon.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
